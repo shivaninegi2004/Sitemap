@@ -1,0 +1,27 @@
+import { baseUrl } from "@/baseUrl";
+import React from "react";
+import AmenitiesItem from "./AmenitiesItem";
+
+const CarAmenities = ({
+  amenitiesNameList = [],
+  amenitiesIconList = [],
+  combustionType,
+}) => {
+  return (
+    <div className="flex gap-3 flex-wrap">
+      {Array.isArray(amenitiesNameList) &&
+        amenitiesNameList.map((item, i) => {
+          return (
+            <AmenitiesItem
+              key={i}
+              amenetiesText={item}
+              amenitiesIcon={baseUrl.baseUrl + amenitiesIconList[i]}
+            />
+          );
+        })}
+      <AmenitiesItem amenetiesText={combustionType} amenitiesIcon={""} />
+    </div>
+  );
+};
+
+export default CarAmenities;
